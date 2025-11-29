@@ -1,0 +1,159 @@
+* {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #050505;
+    color: #d3d3d3;
+    font-family: 'Courier New', Courier, monospace; /* Old typewriter font */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 800px;
+    background: #111;
+    overflow: hidden;
+    border: 1px solid #333;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Scary Vignette (Andhera effect borders pe) */
+#vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 0 0 150px rgba(0,0,0,0.9);
+    pointer-events: none;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hud {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff3333; /* Blood Red Text */
+    text-shadow: 2px 2px 0 #000;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+}
+
+.heart { color: #8b0000; text-shadow: 0 0 5px red; }
+
+/* Mobile Controls - Dark Theme */
+#controls {
+    pointer-events: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 20px;
+    padding-bottom: 40px;
+    width: 100%;
+}
+
+.d-pad, .action-btns { display: flex; gap: 15px; }
+
+.btn {
+    width: 60px;
+    height: 60px;
+    background: rgba(50, 50, 50, 0.5);
+    border: 2px solid rgba(100, 100, 100, 0.3);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    color: #aaa;
+    backdrop-filter: blur(2px);
+}
+
+.btn:active { background: rgba(139, 0, 0, 0.5); transform: scale(0.95); color: red; }
+.btn-rect { border-radius: 5px; width: 70px; }
+.btn-shoot { border-color: #8b0000; color: #ff5555; }
+.btn-jump { border-color: #555; }
+
+/* Menu Screen */
+#menu-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    z-index: 10;
+}
+
+.horror-text {
+    font-size: 50px;
+    color: #ff0000;
+    text-shadow: 0 0 5px #500, 2px 2px 0 #000;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 5px;
+    margin-bottom: 5px;
+    text-align: center;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; text-shadow: 0 0 5px #500; }
+    50% { opacity: 0.8; text-shadow: 0 0 20px red; }
+    100% { opacity: 1; text-shadow: 0 0 5px #500; }
+}
+
+h2 { margin: 5px 0 20px 0; color: #666; font-size: 18px; }
+p { color: #888; text-align: center; max-width: 80%; }
+
+.start-btn {
+    padding: 15px 40px;
+    background: #330000; /* Dark Red */
+    border: 1px solid #ff0000;
+    color: #ff0000;
+    font-size: 22px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: 0.3s;
+}
+
+.start-btn:hover {
+    background: #ff0000;
+    color: #000;
+    box-shadow: 0 0 20px red;
+}
